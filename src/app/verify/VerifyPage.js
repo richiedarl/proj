@@ -17,6 +17,10 @@ export default function VerifyPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirm, setShowConfirm] = useState(false);
 
+  const handleVerify = () => {
+    router.push("/admin"); // 🚀 go straight to admin page
+  };
+
   // Handle OTP change with auto focus
   const handleChange = (value, index) => {
     if (/^[0-9]?$/.test(value)) {
@@ -85,6 +89,7 @@ export default function VerifyPage() {
           </div>
 
           <button
+            onClick={handleVerify}
             type="submit"
             className="w-full py-3 rounded-full text-white font-semibold transition-colors duration-200 bg-teal-900 hover:bg-teal-700"
           >
