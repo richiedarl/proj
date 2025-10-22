@@ -1,26 +1,34 @@
 @import "tailwindcss";
+@plugin "daisyui";
 
+/* DaisyUI theme configuration */
+@plugin "daisyui" {
+  themes: --default, dark --prefersdark;
+}
+
+/* Custom theme extension */
+@theme {
+  --color-brand: #003F51;
+}
+
+/* Color variables */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --primary: #003F51;
+  --secondary: #97B088;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+/* Global Styles */
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  @apply bg-white text-gray-900 dark:bg-gray-900 dark:text-gray-100;
+  font-family: 'Manrope', sans-serif;
+}
+
+/* Table styling */
+table {
+  border-collapse: collapse;
+  width: 100%;
+}
+
+th, td {
+  border: 0.5px solid rgba(0, 0, 0, 0.05);
 }
